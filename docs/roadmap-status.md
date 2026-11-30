@@ -1,6 +1,6 @@
-# Offline knowledge roadmap: status in this repository
+# Offline knowledge roadmap: status
 
-What the repository does today for each part of the offline knowledge roadmap,
+What Brazier and this repository do today for each part of the offline knowledge roadmap,
 what waits on infrastructure outside it, and what was and was not checked
 about sizes and redistribution. Checked on 2026-11-29.
 
@@ -8,10 +8,10 @@ about sizes and redistribution. Checked on 2026-11-29.
 
 | Piece | State |
 | --- | --- |
-| Provider interface (`crates/brazier-knowledge`): search, read, tables, SQL, entities | Done; Kiwix archives, packs and local imports implement it |
+| Provider interface (`crates/brazier-knowledge` in Brazier): search, read, tables, SQL, entities | Done; Kiwix archives, packs and local imports implement it |
 | Tools: `knowledge_search`, `knowledge_read`, `knowledge_query`, `knowledge_entity`, `wikipedia` | Done, in chat and the agent; every result names source, snapshot, licence |
 | Kiwix catalogue, install, title index, link-preserving reader | Done for every Phase 1 source |
-| Pack format and reader | Done, [pack-spec.md](pack-spec.md) |
+| Pack format and reader | Done, [pack-spec.md](https://github.com/dylancvdean/brazier/blob/master/docs/knowledge/pack-spec.md) |
 | Registry client: versions, checksums, licences, partitions, updates | Done; address is configuration only, none ships |
 | Pack builder and registry publisher (`brazier-pack`) | Done, [builder.md](builder.md) |
 | Source adapters | GeoNames, RFCs, Wikidata, generic tables, generic documents. Others below. |

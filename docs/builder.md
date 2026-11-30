@@ -1,7 +1,7 @@
 # Building knowledge packs
 
-`brazier-pack` (`crates/brazier-pack`) turns upstream data into the packs
-described in [pack-spec.md](pack-spec.md) and prepares a directory a registry
+`brazier-pack` turns upstream data into the packs
+described in [pack-spec.md](https://github.com/dylancvdean/brazier/blob/master/docs/knowledge/pack-spec.md) and prepares a directory a registry
 can be served from. It never downloads anything: the worker fetches the
 upstream files, then runs the three steps below. The same inputs and arguments
 give byte-identical output, so anyone can rebuild a published pack and compare
@@ -30,7 +30,7 @@ place plain `http` is accepted:
 
 ```sh
 python3 -m http.server 8765 --bind 127.0.0.1 --directory ./site
-BRAZIER_KNOWLEDGE_PACKS=all BRAZIER_KNOWLEDGE_REGISTRY=http://127.0.0.1:8765/index.json cargo run -p brazierd -- --no-auth
+BRAZIER_KNOWLEDGE_PACKS=all BRAZIER_KNOWLEDGE_REGISTRY=http://127.0.0.1:8765/index.json cargo run -p brazierd -- --no-auth   # in a Brazier checkout
 ```
 
 `brazier-pack inspect <pack>` prints a pack's provenance, counts and checksum.
@@ -97,7 +97,7 @@ Each partition installs and updates on its own.
 
 ## Adding a source
 
-An adapter is a function in `crates/brazier-pack/src/adapters/` that reads
+An adapter is a function in `src/adapters/` that reads
 files and calls `PackWriter`. It must write rows in the order it reads them,
 fill in column units and descriptions, set the licence and attribution
 defaults, and come with a test on a sample in the upstream format.
