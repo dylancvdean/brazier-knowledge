@@ -304,6 +304,26 @@ fn wikidata_becomes_a_filtered_graph_with_units_and_dates() {
     std::fs::write(&cut, format!("[\n{}\n", body.join("\n"))).unwrap();
     let error = adapters::wikidata::build(&args(&cut, only.path()), &[], &[]).unwrap_err();
     assert!(error.to_string().contains("incomplete"), "{error}");
+
+    let empty = input.path().join("empty.json");
+    std::fs::write(&empty, "").unwrap();
+    let error = adapters::wikidata::build(&args(&empty, only.path()), &[], &[]).unwrap_err();
+    assert!(error.to_string().contains("no entities"), "{error}");
+}
+
+#[test]
+fn a_truncated_rfc_index_is_refused() {
+    let input = tempfile::tempdir().unwrap();
+    let out = tempfile::tempdir().unwrap();
+    std::fs::write(
+        input.path().join("rfc-index.xml"),
+        r#"<?xml version="1.0"?><rfc-index>
+  <rfc-entry><doc-id>RFC2818</doc-id><title>HTTP Over TLS</title></rfc-entry>
+"#,
+    )
+    .unwrap();
+    let error = adapters::rfc::build(&args(input.path(), out.path())).unwrap_err();
+    assert!(error.to_string().contains("incomplete"), "{error}");
 }
 
 #[test]

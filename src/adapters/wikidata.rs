@@ -121,6 +121,7 @@ pub fn build(
     };
     // A dump is one JSON array; one cut short has no closing bracket.
     let (mut opened, mut closed) = (false, false);
+    let mut entities = 0u64;
     for (number, line) in input.lines().enumerate() {
         let line = line?;
         let line = line.trim().trim_end_matches(',');
@@ -134,6 +135,7 @@ pub fn build(
         }
         let entity: Value =
             serde_json::from_str(line).with_context(|| format!("line {}", number + 1))?;
+        entities += 1;
         let (Some(id), label) = (entity["id"].as_str(), text_in(&entity, "labels")) else {
             continue;
         };
@@ -205,6 +207,8 @@ pub fn build(
         closed || !opened,
         "the dump ends without its closing `]`; it is incomplete"
     );
+    // A decompressor that failed upstream of a pipe gives an empty stream.
+    anyhow::ensure!(entities > 0, "the dump holds no entities");
     writer.resolve_claim_units()?;
     writer.finish()
 }

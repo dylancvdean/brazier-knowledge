@@ -97,7 +97,14 @@ fn parse_index(xml: &str) -> anyhow::Result<Vec<Entry>> {
                     _ => {}
                 }
             }
-            Event::Eof => break,
+            Event::Eof => {
+                anyhow::ensure!(
+                    path.is_empty(),
+                    "rfc-index.xml ends inside <{}>; it is incomplete",
+                    path.join("/")
+                );
+                break;
+            }
             _ => {}
         }
     }
